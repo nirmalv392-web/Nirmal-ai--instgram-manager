@@ -1,2 +1,31 @@
-# Nirmal-ai--instgram-manager
-I create my own ai
+# Nirmal AI — Instagram Manager (Starter)
+
+A mobile-friendly, static web starter for planning Instagram content.
+
+## What works now
+- Caption idea generator (simple local templates; not a connected AI model)
+- Editable captions and hashtags
+- Save, review, approve, and delete drafts
+- Drafts stored in this browser using localStorage
+- Clear connection status and publishing safety notice
+
+## Important limitations
+- This is a starter/demo. It does **not** connect to Instagram, read insights, publish posts, schedule posts, or manage comments/DMs.
+- Approving a draft does not publish it.
+- Demo metrics are not live Instagram analytics.
+- Never put Instagram passwords, Meta access tokens, or API secrets in this public repository or browser code.
+
+## Run it
+Open `index.html` in a browser. No build tools or package installation are required.
+
+## Put it in your GitHub repository
+1. Open `https://github.com/nirmalv392-web/Nirmal-ai--instagram-manager`.
+2. Choose **Add file → Upload files**.
+3. Upload `index.html` and this `README.md` (or upload the extracted project folder contents).
+4. Commit the changes to the `main` branch.
+
+## Optional: publish a preview with GitHub Pages
+In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub will show the preview URL when deployment finishes.
+
+## Next development milestone
+Add a secure backend and official Meta Instagram Graph API OAuth for eligible Professional accounts. Keep tokens server-side, request only the permissions needed, and keep publishing behind explicit user approval until the user chooses otherwise.

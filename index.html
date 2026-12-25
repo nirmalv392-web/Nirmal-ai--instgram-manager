@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nirmal AI — Instagram Manager</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2742;--text:#eef3ff;--muted:#9eacc8;--accent:#9bd45b;--line:#2b3857;--danger:#ff8e8e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#111a30);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:21px;font-weight:800}.brand span{color:var(--accent)}.pill{border:1px solid #49623b;color:#c7f49c;padding:5px 10px;border-radius:99px;font-size:12px}
+main{max-width:1100px;margin:26px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:22px}.intro h1{font-size:clamp(26px,5vw,38px);margin:0 0 5px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.metric{font-size:28px;font-weight:800}.metric small{font-size:13px;color:var(--muted);font-weight:500}.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--accent);color:#14200d;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.panel{display:none}.panel.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}input,select,textarea{width:100%;background:#0e1629;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font:inherit}textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.draft{border:1px solid var(--line);background:#10192d;border-radius:12px;padding:14px;margin:10px 0}.drafthead{display:flex;justify-content:space-between;gap:12px}.status{font-size:12px;color:#c7f49c}.draft p{white-space:pre-wrap}.empty{padding:26px;text-align:center;color:var(--muted)}.notice{border-left:3px solid var(--accent);padding:10px 13px;background:#18253a;color:#dce8ff;border-radius:8px;margin:12px 0}.danger{color:var(--danger)}footer{max-width:1100px;margin:30px auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.full{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="brand">✦ Nirmal <span>AI</span></div><div class="pill">PRIVATE PREVIEW · DEMO MODE</div></header>
+<main>
+<section class="intro"><div><h1>Instagram Manager</h1><div class="muted">Plan content, prepare captions and review posts before publishing.</div></div><div class="pill">Publishing: approval required</div></section>
+<div class="grid">
+ <div class="card"><div class="muted">Saved drafts</div><div class="metric" id="draftCount">0</div></div>
+ <div class="card"><div class="muted">Approved drafts</div><div class="metric" id="approvedCount">0</div></div>
+ <div class="card"><div class="muted">Published via app</div><div class="metric">0 <small>not connected</small></div></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="create">Create post</button><button class="tab" data-tab="drafts">Drafts</button><button class="tab" data-tab="connect">Instagram connection</button>
+</nav>
+<section class="panel active" id="create">
+ <div class="card"><h2>Create a content draft</h2><p class="muted">This starter version creates caption ideas in your browser. Connect an approved AI service later for advanced generation.</p>
+ <div class="formgrid">
+  <div><label for="topic">Post topic</label><input id="topic" placeholder="e.g. self respect, heartbreak, motivation"></div>
+  <div><label for="style">Style</label><select id="style"><option>Sad romantic</option><option>Motivational</option><option>Emotional Hindi</option><option>Funny</option><option>Professional</option></select></div>
+  <div><label for="language">Language</label><select id="language"><option>Hindi</option><option>Gujarati</option><option>English</option><option>Hinglish</option></select></div>
+  <div><label for="format">Content format</label><select id="format"><option>Reel</option><option>Photo post</option><option>Story</option><option>Carousel</option></select></div>
+ </div><div class="actions"><button class="primary" id="generate">Generate caption draft</button></div>
+ <div id="result" hidden><label for="caption" style="margin-top:18px">Caption (editable)</label><textarea id="caption"></textarea><label for="hashtags" style="margin-top:12px">Hashtags</label><input id="hashtags"><div class="actions"><button class="primary" id="save">Save draft</button><button id="copy">Copy caption</button></div></div>
+ </div>
+</section>
+<section class="panel" id="drafts"><div class="card"><h2>Your drafts</h2><div class="notice">Approving a draft only marks it ready. It does not publish anything to Instagram.</div><div id="draftList" class="empty">No drafts yet. Create your first caption.</div></div></section>
+<section class="panel" id="connect"><div class="card"><h2>Connect Instagram</h2>
+ <div class="notice">Instagram publishing and account insights require an eligible Instagram Professional account, Meta app setup, and approved permissions. This preview does not ask for your Instagram password.</div>
+ <p><b>Connection status:</b> Not connected</p><p class="muted">Next integration steps: create a Meta developer app, configure Instagram Graph API OAuth, store access tokens securely on a backend, then request the required permissions. Never paste your password or long-lived access token into this page or a public GitHub repository.</p>
+ <p class="muted">Automatic publishing is intentionally disabled until the official API connection is configured and you explicitly enable it.</p>
+</div></section>
+</main><footer>Nirmal AI starter · Drafts are stored only in this browser on this device. Demo metrics are not live Instagram analytics.</footer>
+<script>
+const $=id=>document.getElementById(id);let drafts=JSON.parse(localStorage.getItem('nirmalDrafts')||'[]');let current='';
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(''+b.dataset.tab).classList.add('active');if(b.dataset.tab==='drafts')render();}));
+$('generate').onclick=()=>{const topic=$('topic').value.trim()||'zindagi';const style=$('style').value;const lang=$('language').value;let lines;
+if(lang==='Hindi'||lang==='Hinglish'){lines=style==='Sad romantic'?[`कभी-कभी ${topic} दिल में रह जाता है, और लफ़्ज़ ख़ामोश हो जाते हैं… 🥀`,`हर मुस्कान के पीछे एक कहानी होती है। अपनी कहानी को महसूस करो, छुपाओ मत। ❤️‍🩹`]:[` ${topic} सिर्फ़ एक एहसास नहीं, आगे बढ़ने की एक वजह भी है। ✨`,`खुद पर भरोसा रखो। तुम्हारी कहानी अभी बाकी है। ❤️`];}
+else if(lang==='Gujarati'){lines=[`${topic} ક્યારેક શબ્દોથી નહીં, લાગણીઓથી સમજાય છે… 🥀`,`તમારી સફર તમારી પોતાની છે. હિંમત રાખો અને આગળ વધો. ✨`];}
+else{lines=[`${topic} can be hard to explain, but every feeling deserves a voice. 🥀`,`Keep showing up for yourself. Your story is still unfolding. ✨`];}
+current=lines.join('\\n\\n');$('caption').value=current;$('hashtags').value='#' + topic.toLowerCase().replace(/[^a-z0-9]+/g,'')+' #reels #instagram #feelings #explorepage';$('result').hidden=false;};
+$('save').onclick=()=>{if(!$('caption').value.trim())return;drafts.unshift({id:Date.now(),topic:$('topic').value||'Untitled',style:$('style').value,format:$('format').value,caption:$('caption').value,hashtags:$('hashtags').value,status:'Draft'});persist();$('result').hidden=true;$('topic').value='';alert('Draft saved on this device.');};
+$('copy').onclick=async()=>{await navigator.clipboard.writeText($('caption').value+'\\n\\n'+$('hashtags').value);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy caption',1200);};
+function persist(){localStorage.setItem('nirmalDrafts',JSON.stringify(drafts));$('draftCount').textContent=drafts.length;$('approvedCount').textContent=drafts.filter(d=>d.status==='Approved').length;render();}
+function render(){const box=$('draftList');if(!drafts.length){box.className='empty';box.textContent='No drafts yet. Create your first caption.';return;}box.className='';box.innerHTML='';drafts.forEach(d=>{const el=document.createElement('article');el.className='draft';const h=document.createElement('div');h.className='drafthead';const title=document.createElement('b');title.textContent=d.topic+' · '+d.format;const status=document.createElement('span');status.className='status';status.textContent=d.status;h.append(title,status);const p=document.createElement('p');p.textContent=d.caption+'\\n\\n'+d.hashtags;const a=document.createElement('div');a.className='actions';const approve=document.createElement('button');approve.textContent=d.status==='Approved'?'Approved':'Mark approved';approve.disabled=d.status==='Approved';approve.onclick=()=>{d.status='Approved';persist();};const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{drafts=drafts.filter(x=>x.id!==d.id);persist();};a.append(approve,del);el.append(h,p,a);box.append(el);});}
+persist();
+</script></body></html>
